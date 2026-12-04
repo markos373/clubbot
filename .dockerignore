@@ -1,0 +1,8 @@
+.env
+.venv
+data
+*.sqlite
+__pycache__
+.pytest_cache
+dist
+*.zip

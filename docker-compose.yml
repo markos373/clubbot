@@ -1,0 +1,8 @@
+services:
+  clubbot:
+    build: .
+    container_name: clubbot
+    restart: unless-stopped        # comes back after crashes and server reboots
+    env_file: .env                 # holds DISCORD_TOKEN, never baked into the image
+    volumes:
+      - ./data:/data               # clubs.sqlite lives here; back this folder up

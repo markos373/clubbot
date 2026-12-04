@@ -1,0 +1,26 @@
+# systemd service for running the bot without Docker on Linux.
+# Assumes the bot is in /opt/clubbot with a venv at /opt/clubbot/.venv
+# and a user named "clubbot". Adjust paths/user if different.
+#
+#   sudo cp deploy/clubbot.service /etc/systemd/system/
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now clubbot
+#   journalctl -u clubbot -f        # watch the logs
+
+[Unit]
+Description=Club Meetings Discord bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=clubbot
+WorkingDirectory=/opt/clubbot
+EnvironmentFile=/opt/clubbot/.env
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/opt/clubbot/.venv/bin/python bot.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
